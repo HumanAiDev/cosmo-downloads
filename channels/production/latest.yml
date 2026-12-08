@@ -1,0 +1,8 @@
+version: 1.0.0
+files:
+  - url: https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.0/Cosmo-1.0.0-windows-x64-Setup.exe
+    sha512: joJXnxhyWtvM2CeOk81FKUrEaKrqaIhP9ZwG9yvuSbJjxdjfB6XzpcZr9CO59HlcD6qI37kr/rE1zyETuyjMSw==
+    size: 465007031
+path: Cosmo-1.0.0-windows-x64-Setup.exe
+sha512: joJXnxhyWtvM2CeOk81FKUrEaKrqaIhP9ZwG9yvuSbJjxdjfB6XzpcZr9CO59HlcD6qI37kr/rE1zyETuyjMSw==
+releaseDate: '2026-12-08T01:04:11+05:30'

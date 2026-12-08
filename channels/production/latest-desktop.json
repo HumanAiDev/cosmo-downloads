@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "publishedAt": "2026-12-08T01:04:11+05:30",
+  "minimumMacOS": "13.0",
+  "minimumWindows": "10",
+  "mac": {
+    "arm64": {
+      "dmgUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.0/Cosmo-1.0.0-arm64.dmg",
+      "zipUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.0/Cosmo-1.0.0-arm64.zip",
+      "sha256": "1b99111687df69a3111f155c7b64e3bf9ddac0150dc4a1488c46de631c347211",
+      "sizeBytes": 509238002
+    },
+    "x64": {
+      "dmgUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.0/Cosmo-1.0.0-x64.dmg",
+      "zipUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.0/Cosmo-1.0.0-x64.zip",
+      "sha256": "840a55b461a91a7be2bc7efc67c567e9dad741e8478906f575655ad69fb9526d",
+      "sizeBytes": 588037146
+    }
+  },
+  "windows": {
+    "x64": {
+      "installerUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.0/Cosmo-1.0.0-windows-x64-Setup.exe",
+      "sha256": "dfc7d6595edc7184924b96f4152ed20c0653678b46d0a3970138fd1fa58348dd",
+      "sizeBytes": 465007031
+    }
+  }
+}
