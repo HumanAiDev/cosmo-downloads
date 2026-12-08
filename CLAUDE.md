@@ -12,6 +12,8 @@ and never add anything private (hostnames, IPs, credentials). README.md has the 
   hold the manifests of the release each environment serves, and `RELEASE` names
   its tag. Change them **only** with `node scripts/release.mjs channel <test|production> <tag>`.
   It verifies the assets and commits and pushes to `main`. Don't hand-edit them.
+- **Separate series:** the test channel only takes test releases, the production channel
+  only final ones (each build talks to its own account server).
 - **Order:** `publish` (not live anywhere) → `channel test` → test on
   test.humanai.dev → `channel production`. Production refuses unless test serves
   the same version. Use `--force` only with the owner's approval, and say why.

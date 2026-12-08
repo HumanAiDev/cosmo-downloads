@@ -108,7 +108,11 @@ function channel(name, tag, force) {
   if (!CHANNELS.includes(name) || !tag) fail("usage: channel <test|production> <release-tag> [--force]");
   const release = api(`repos/${REPO}/releases/tags/${tag}`);
   if (release.draft) fail(`${tag} is still a draft`);
-  if (name === "production" && (release.prerelease || /test/.test(tag))) fail("production only takes final (non-test) releases");
+  // Separate series: test builds (talking to the test account server) only on
+  // test, final builds only on production.
+  const isTest = release.prerelease || /test/.test(tag);
+  if (name === "production" && isTest) fail("production only takes final (non-test) releases");
+  if (name === "test" && !isTest) fail("test only takes test releases (vX.Y.Z-test.N); production builds talk to the production server");
 
   const work = fs.mkdtempSync(path.join(os.tmpdir(), "cosmo-channel-"));
   gh(["release", "download", tag, "--repo", REPO, "--dir", work, ...MANIFESTS.flatMap((m) => ["--pattern", m])]);
