@@ -1,0 +1,11 @@
+version: 1.0.0
+files:
+  - url: https://github.com/HumanAiDev/cosmo-downloads/releases/download/test-20261118-ab2d25a/Cosmo-1.0.0-arm64.zip
+    sha512: z1xJZYdzTTHYWtWvPBKcEawPEy6lQS7kRwr4r3+YYp1AK1cH33/vcRvDMmLSuUFM3p4FxyQeTRJdvKGD7uMfyA==
+    size: 489647127
+  - url: https://github.com/HumanAiDev/cosmo-downloads/releases/download/test-20261118-ab2d25a/Cosmo-1.0.0-x64.zip
+    sha512: t5mZjuZ8i3VllZqduTl78p+1cJNsh6d5OSn4SmPREOvClsVJIm52mze6KKvhC1YSmC7Bgyg2CeRIW72J6qOHKw==
+    size: 571925858
+path: Cosmo-1.0.0-arm64.zip
+sha512: z1xJZYdzTTHYWtWvPBKcEawPEy6lQS7kRwr4r3+YYp1AK1cH33/vcRvDMmLSuUFM3p4FxyQeTRJdvKGD7uMfyA==
+releaseDate: '2026-11-18T13:54:39.172Z'

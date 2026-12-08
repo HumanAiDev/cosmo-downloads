@@ -9,7 +9,7 @@ only release binaries and the record of which release each environment serves.
 <!-- channels:start -->
 | Channel | Version | Release |
 |---|---|---|
-| test | — | — |
+| test | 1.0.0 | [test-20261118-ab2d25a](https://github.com/HumanAiDev/cosmo-downloads/releases/tag/test-20261118-ab2d25a) |
 | production | — | — |
 <!-- channels:end -->
 
