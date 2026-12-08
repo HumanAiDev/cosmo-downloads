@@ -54,7 +54,7 @@ Prerequisites: `gh` authenticated with write access here, `git`, Node 20+.
    node scripts/release.mjs publish vX.Y.Z /tmp/vX.Y.Z
    ```
    Publish a test bundle the same way, with `--test` and a tag such as `vX.Y.Z-test.1`.
-3. **Put it on test** and check it on https://test.humanai.dev:
+3. **Put the test build on test** (the test channel only accepts test releases) and check it on https://test.humanai.dev:
    ```sh
    node scripts/release.mjs channel test vX.Y.Z-test.1
    ```
