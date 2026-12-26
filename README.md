@@ -10,7 +10,7 @@ only release binaries and the record of which release each environment serves.
 | Channel | Version | Release |
 |---|---|---|
 | test | 1.0.0 | [test-20261118-ab2d25a](https://github.com/HumanAiDev/cosmo-downloads/releases/tag/test-20261118-ab2d25a) |
-| production | 1.0.1 | [v1.0.1](https://github.com/HumanAiDev/cosmo-downloads/releases/tag/v1.0.1) |
+| production | 1.0.2 | [v1.0.2](https://github.com/HumanAiDev/cosmo-downloads/releases/tag/v1.0.2) |
 <!-- channels:end -->
 
 This table is rewritten by `scripts/release.mjs channel`. The git history of

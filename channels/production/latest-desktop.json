@@ -1,27 +1,27 @@
 {
-  "version": "1.0.1",
-  "publishedAt": "2026-12-25T23:12:15+05:30",
+  "version": "1.0.2",
+  "publishedAt": "2026-12-26T05:08:43.047Z",
   "minimumMacOS": "13.0",
   "minimumWindows": "10",
   "mac": {
     "arm64": {
-      "dmgUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.1/Cosmo-1.0.1-arm64.dmg",
-      "zipUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.1/Cosmo-1.0.1-arm64.zip",
-      "sha256": "74a0afde7aa8b37a011d325e1936944e3c5a6326aa46839ece45f05223324b8f",
-      "sizeBytes": 507748513
+      "dmgUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.2/Cosmo-1.0.2-arm64.dmg",
+      "zipUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.2/Cosmo-1.0.2-arm64.zip",
+      "sha256": "e760ebb4654c887bb309eca56a33bcbfac4cc6e107c7c7894b3b8b725b51a55d",
+      "sizeBytes": 506395332
     },
     "x64": {
-      "dmgUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.1/Cosmo-1.0.1-x64.dmg",
-      "zipUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.1/Cosmo-1.0.1-x64.zip",
-      "sha256": "81c3372c44402fcde65421f5efef0c1faca31428ff5157c43a9a9a0f0f6786d7",
-      "sizeBytes": 586409521
+      "dmgUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.2/Cosmo-1.0.2-x64.dmg",
+      "zipUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.2/Cosmo-1.0.2-x64.zip",
+      "sha256": "38aef4d0f53c2e8d6492435e9a4b31c5cfa78de1fc4881972ea0a8221eaa2ba2",
+      "sizeBytes": 589018067
     }
   },
   "windows": {
     "x64": {
-      "installerUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.1/Cosmo-1.0.1-windows-x64-Setup.exe",
-      "sha256": "9587880979ded057755abf7c745f96a3efadbb5656ee9a4757c5861de6ec38bb",
-      "sizeBytes": 465603358
+      "installerUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.0.2/Cosmo-1.0.2-windows-x64-Setup.exe",
+      "sha256": "f28abc74d718612a556eeeee66a3742c605c0d8481a1bc862cf85407a83710b4",
+      "sizeBytes": 469483978
     }
   }
 }
