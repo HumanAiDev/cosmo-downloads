@@ -21,6 +21,7 @@ const REPO = "HumanAiDev/cosmo-downloads";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const MANIFESTS = ["latest-desktop.json", "latest-mac.json", "latest-windows.json", "latest-mac.yml", "latest.yml"];
 const CHANNELS = ["test", "production"];
+const UPLOAD_ATTEMPTS = 5;
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], ...opts });
 const gh = (args, opts) => run("gh", args, opts);
@@ -48,6 +49,26 @@ function installers(catalog) {
   const w = catalog.windows?.x64;
   if (w) out.push({ ...w, url: w.installerUrl });
   return out.map((f) => ({ ...f, name: decodeURIComponent(new URL(f.url).pathname.split("/").pop()) }));
+}
+
+// Upload one file at a time: in parallel on a slow line GitHub drops the large
+// ones ("408: Upload body timed out"). Files already there with the right
+// SHA-256 are skipped, so a retry or a second run only sends what is missing.
+function uploadAll(tag, releaseId, files) {
+  const remote = () => new Map(api(`repos/${REPO}/releases/${releaseId}/assets?per_page=100`).map((a) => [a.name, a]));
+  const names = new Set(files.map((f) => path.basename(f)));
+  const extra = [...remote().keys()].filter((n) => !names.has(n));
+  if (extra.length) fail(`draft ${tag} has files that are not in this bundle: ${extra.join(", ")}`);
+  for (const file of files) {
+    const name = path.basename(file);
+    const digest = `sha256:${sha256(file)}`;
+    const done = () => { const a = remote().get(name); return a?.state === "uploaded" && a.digest === digest; };
+    for (let attempt = 1; !done(); attempt++) {
+      if (attempt > UPLOAD_ATTEMPTS) fail(`${name} did not upload after ${UPLOAD_ATTEMPTS} attempts. Nothing is published; run the same command again to continue.`);
+      console.log(`Uploading ${name}${attempt > 1 ? ` (attempt ${attempt})` : ""}`);
+      try { gh(["release", "upload", tag, file, "--clobber", "--repo", REPO], { stdio: "inherit" }); } catch { /* checked by done() */ }
+    }
+  }
 }
 
 // Point every installer URL in a JSON manifest at this release.
@@ -90,15 +111,18 @@ function publish(tag, dir, test) {
   if (files.some((f) => fs.statSync(f).size >= 2 * 1024 ** 3)) fail("an asset exceeds GitHub's 2 GiB limit");
 
   // Draft first so nobody sees a half-uploaded release; an existing tag fails
-  // instead of replacing published binaries.
+  // instead of replacing published binaries. A draft left by an interrupted
+  // run is continued.
   const notes = `Cosmo ${catalog.version}${test ? " test build (test account server)" : ""}.\n\n` +
     "Includes macOS Apple Silicon, macOS Intel (signed and notarized) and Windows x64" +
     (catalog.windows.x64.signed === true ? "" : " (unsigned: Windows shows an unknown publisher warning)") + ".\n\n" +
     "Publishing a release does not make it live. Live versions are set by channels/ in this repo.\n";
-  const release = api(`repos/${REPO}/releases`, "-X", "POST", "-f", `tag_name=${tag}`, "-f", "target_commitish=main",
+  const draft = api(`repos/${REPO}/releases?per_page=100`).find((r) => r.draft && r.tag_name === tag);
+  if (draft) console.log(`Continuing the unfinished draft of ${tag}`);
+  const release = draft ?? api(`repos/${REPO}/releases`, "-X", "POST", "-f", `tag_name=${tag}`, "-f", "target_commitish=main",
     "-f", `name=Cosmo ${catalog.version}${test ? ` test (${tag})` : ""}`, "-f", `body=${notes}`,
     "-F", "draft=true", "-F", `prerelease=${test}`);
-  gh(["release", "upload", tag, ...files, "--repo", REPO], { stdio: "inherit" });
+  uploadAll(tag, release.id, files);
   api(`repos/${REPO}/releases/${release.id}`, "-X", "PATCH", "-F", "draft=false", "-f", `make_latest=${test ? "false" : "true"}`);
   console.log(`Published https://github.com/${REPO}/releases/tag/${tag}`);
   console.log(`Not live anywhere yet. Next: node scripts/release.mjs channel test ${tag}`);
