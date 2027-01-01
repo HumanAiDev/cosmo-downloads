@@ -1,12 +1,12 @@
 {
-  "version": "1.2.1",
-  "publishedAt": "2027-01-01T03:24:34.922Z",
+  "version": "1.3.0",
+  "publishedAt": "2027-01-01T08:13:46.237Z",
   "minimumWindows": "10",
   "files": {
     "x64": {
-      "installerUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.2.1/Cosmo-1.2.1-windows-x64-Setup.exe",
-      "sha256": "2e724e53b29f5d45b828eb2ee724f47c682e394a1eb7de5b3fdce4da73797e13",
-      "sizeBytes": 292872231
+      "installerUrl": "https://github.com/HumanAiDev/cosmo-downloads/releases/download/v1.3.0/Cosmo-1.3.0-windows-x64-Setup.exe",
+      "sha256": "396dfc2bb06789cd9b7bf23248e5fe5f9e19ec3ecddfbf20e4a0e9a2e72c0807",
+      "sizeBytes": 292986287
     }
   }
 }
