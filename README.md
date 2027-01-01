@@ -66,6 +66,9 @@ Prerequisites: `gh` authenticated with write access here, `git`, Node 20+.
 5. **Roll back** by pointing the channel at the previous release:
    `node scripts/release.mjs channel production v1.2.2`.
 
+`publish` uploads one file at a time, retries, and skips files already uploaded. If it
+stops, the release stays a draft: run the same command again to continue.
+
 `channel` verifies that every installer named by the manifests is an uploaded asset
 of that release with the advertised size and SHA-256 before it commits.
 Clients pick up a channel change within about five minutes (GitHub's raw-file cache).
